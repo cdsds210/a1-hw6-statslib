@@ -1,0 +1,605 @@
+[
+  {
+    "meta": {
+      "name": "test_clippy_passes",
+      "description": "Code passes clippy lints with no warnings",
+      "points": 2,
+      "timeout": 30
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "test_rustfmt_passes",
+      "description": "Code is properly formatted according to Rust style guidelines",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_series_creation",
+      "description": "Q1: Creates Series from vec and slice",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_empty_series",
+      "description": "Q1: Handles empty series correctly",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_mean",
+      "description": "Q1: Calculates mean correctly",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_median",
+      "description": "Q1: Calculates median correctly (odd and even length)",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_variance",
+      "description": "Q1: Calculates variance correctly",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_std_dev",
+      "description": "Q1: Calculates standard deviation correctly",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_min_max",
+      "description": "Q1: Finds min and max values",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_sum",
+      "description": "Q1: Calculates sum correctly",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_get",
+      "description": "Q1: Gets element by index",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_different_numeric_types",
+      "description": "Q1: Works with different numeric types (i32, i64, f32, f64, usize)",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_series_clone",
+      "description": "Q1: Series can be cloned",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q1::tests::test_data_access",
+      "description": "Q1: Accesses underlying data",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_map",
+      "description": "Q2: Maps function over series",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_filter",
+      "description": "Q2: Filters series by predicate",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_normalize",
+      "description": "Q2: Normalizes series to [0, 1]",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_normalize_edge_cases",
+      "description": "Q2: Handles normalize edge cases (empty, constant)",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_standardize",
+      "description": "Q2: Standardizes series (z-score)",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_standardize_edge_cases",
+      "description": "Q2: Handles standardize edge cases",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_rolling_sum",
+      "description": "Q2: Calculates rolling sum with window",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_rolling_sum_edge_cases",
+      "description": "Q2: Handles rolling sum edge cases",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_rolling_mean",
+      "description": "Q2: Calculates rolling mean with window",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_cumsum",
+      "description": "Q2: Calculates cumulative sum",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_cumprod",
+      "description": "Q2: Calculates cumulative product",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_cumulative_custom",
+      "description": "Q2: Custom cumulative function",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_head",
+      "description": "Q2: Takes first n elements",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_tail",
+      "description": "Q2: Takes last n elements",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_count_where",
+      "description": "Q2: Counts elements matching predicate",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_all",
+      "description": "Q2: Checks if all elements satisfy predicate",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_any",
+      "description": "Q2: Checks if any element satisfies predicate",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q2::tests::test_method_chaining",
+      "description": "Q2: Methods can be chained together",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_covariance",
+      "description": "Q3: Calculates covariance between series",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_covariance_errors",
+      "description": "Q3: Handles covariance error cases",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_pearson_correlation",
+      "description": "Q3: Calculates Pearson correlation",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_pearson_correlation_errors",
+      "description": "Q3: Handles Pearson correlation errors",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_rank_transform",
+      "description": "Q3: Transforms series to ranks",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_spearman_correlation",
+      "description": "Q3: Calculates Spearman rank correlation",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_add",
+      "description": "Q3: Element-wise addition of series",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_add_error",
+      "description": "Q3: Handles add error (length mismatch)",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_subtract",
+      "description": "Q3: Element-wise subtraction of series",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_multiply",
+      "description": "Q3: Element-wise multiplication of series",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_dot_product",
+      "description": "Q3: Calculates dot product of series",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_euclidean_distance",
+      "description": "Q3: Calculates Euclidean distance",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_manhattan_distance",
+      "description": "Q3: Calculates Manhattan distance",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_multiple_series_different_types",
+      "description": "Q3: Works with different numeric types across series",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q3::tests::test_error_display",
+      "description": "Q3: Error types display correctly",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_uniform_creation",
+      "description": "Q4: Creates uniform distribution correctly",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_uniform_invalid",
+      "description": "Q4: Panics on invalid uniform parameters",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_uniform_sample",
+      "description": "Q4: Samples from uniform distribution in correct range",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_uniform_sample_n",
+      "description": "Q4: Generates n uniform samples",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_normal_creation",
+      "description": "Q4: Creates normal distribution correctly",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_normal_invalid",
+      "description": "Q4: Panics on invalid normal parameters",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_normal_sample",
+      "description": "Q4: Normal samples have correct mean and std dev",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_standard_normal",
+      "description": "Q4: Standard normal (mean=0, std=1) works correctly",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_bernoulli_creation",
+      "description": "Q4: Creates Bernoulli distribution correctly",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_bernoulli_invalid",
+      "description": "Q4: Panics on invalid Bernoulli parameter",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_bernoulli_sample",
+      "description": "Q4: Bernoulli samples are 0 or 1",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_sample_with_replacement",
+      "description": "Q4: Samples with replacement from series",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_sample_without_replacement",
+      "description": "Q4: Samples without replacement from series",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_sample_without_replacement_too_many",
+      "description": "Q4: Handles sampling too many elements",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_bootstrap",
+      "description": "Q4: Generates bootstrap samples",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_bootstrap_ci_mean",
+      "description": "Q4: Calculates bootstrap confidence interval",
+      "points": 2,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_bootstrap_ci_edge_cases",
+      "description": "Q4: Handles bootstrap CI edge cases",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_shuffle",
+      "description": "Q4: Shuffles series correctly",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_shuffle_is_random",
+      "description": "Q4: Shuffle produces random results",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  },
+  {
+    "meta": {
+      "name": "q4::tests::test_sample_n_consistency",
+      "description": "Q4: sample_n generates correct number of samples",
+      "points": 1,
+      "timeout": 10
+    },
+    "type": "cargo_test"
+  }
+]

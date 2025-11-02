@@ -1,0 +1,765 @@
+name: Autograding Tests
+on: [repository_dispatch]
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          # Checkout with fetch depth 0 to get a full git history for commit counting
+          fetch-depth: 0
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy,rustfmt
+      - name: "test_clippy_passes"
+        id: "test-clippy-passes"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "test_clippy_passes"
+          setup-command: ""
+          command: "cargo test test_clippy_passes"
+          timeout: 30
+          max-score: 2
+
+      - name: "test_rustfmt_passes"
+        id: "test-rustfmt-passes"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "test_rustfmt_passes"
+          setup-command: ""
+          command: "cargo test test_rustfmt_passes"
+          timeout: 10
+          max-score: 2
+
+      - name: "q1::tests::test_series_creation"
+        id: "q1-tests-test-series-creation"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_series_creation"
+          setup-command: ""
+          command: "cargo test q1::tests::test_series_creation"
+          timeout: 10
+          max-score: 1
+
+      - name: "q1::tests::test_empty_series"
+        id: "q1-tests-test-empty-series"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_empty_series"
+          setup-command: ""
+          command: "cargo test q1::tests::test_empty_series"
+          timeout: 10
+          max-score: 1
+
+      - name: "q1::tests::test_mean"
+        id: "q1-tests-test-mean"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_mean"
+          setup-command: ""
+          command: "cargo test q1::tests::test_mean"
+          timeout: 10
+          max-score: 2
+
+      - name: "q1::tests::test_median"
+        id: "q1-tests-test-median"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_median"
+          setup-command: ""
+          command: "cargo test q1::tests::test_median"
+          timeout: 10
+          max-score: 2
+
+      - name: "q1::tests::test_variance"
+        id: "q1-tests-test-variance"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_variance"
+          setup-command: ""
+          command: "cargo test q1::tests::test_variance"
+          timeout: 10
+          max-score: 2
+
+      - name: "q1::tests::test_std_dev"
+        id: "q1-tests-test-std-dev"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_std_dev"
+          setup-command: ""
+          command: "cargo test q1::tests::test_std_dev"
+          timeout: 10
+          max-score: 2
+
+      - name: "q1::tests::test_min_max"
+        id: "q1-tests-test-min-max"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_min_max"
+          setup-command: ""
+          command: "cargo test q1::tests::test_min_max"
+          timeout: 10
+          max-score: 1
+
+      - name: "q1::tests::test_sum"
+        id: "q1-tests-test-sum"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_sum"
+          setup-command: ""
+          command: "cargo test q1::tests::test_sum"
+          timeout: 10
+          max-score: 1
+
+      - name: "q1::tests::test_get"
+        id: "q1-tests-test-get"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_get"
+          setup-command: ""
+          command: "cargo test q1::tests::test_get"
+          timeout: 10
+          max-score: 1
+
+      - name: "q1::tests::test_different_numeric_types"
+        id: "q1-tests-test-different-numeric-types"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_different_numeric_types"
+          setup-command: ""
+          command: "cargo test q1::tests::test_different_numeric_types"
+          timeout: 10
+          max-score: 2
+
+      - name: "q1::tests::test_series_clone"
+        id: "q1-tests-test-series-clone"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_series_clone"
+          setup-command: ""
+          command: "cargo test q1::tests::test_series_clone"
+          timeout: 10
+          max-score: 1
+
+      - name: "q1::tests::test_data_access"
+        id: "q1-tests-test-data-access"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q1::tests::test_data_access"
+          setup-command: ""
+          command: "cargo test q1::tests::test_data_access"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_map"
+        id: "q2-tests-test-map"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_map"
+          setup-command: ""
+          command: "cargo test q2::tests::test_map"
+          timeout: 10
+          max-score: 2
+
+      - name: "q2::tests::test_filter"
+        id: "q2-tests-test-filter"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_filter"
+          setup-command: ""
+          command: "cargo test q2::tests::test_filter"
+          timeout: 10
+          max-score: 2
+
+      - name: "q2::tests::test_normalize"
+        id: "q2-tests-test-normalize"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_normalize"
+          setup-command: ""
+          command: "cargo test q2::tests::test_normalize"
+          timeout: 10
+          max-score: 2
+
+      - name: "q2::tests::test_normalize_edge_cases"
+        id: "q2-tests-test-normalize-edge-cases"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_normalize_edge_cases"
+          setup-command: ""
+          command: "cargo test q2::tests::test_normalize_edge_cases"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_standardize"
+        id: "q2-tests-test-standardize"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_standardize"
+          setup-command: ""
+          command: "cargo test q2::tests::test_standardize"
+          timeout: 10
+          max-score: 2
+
+      - name: "q2::tests::test_standardize_edge_cases"
+        id: "q2-tests-test-standardize-edge-cases"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_standardize_edge_cases"
+          setup-command: ""
+          command: "cargo test q2::tests::test_standardize_edge_cases"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_rolling_sum"
+        id: "q2-tests-test-rolling-sum"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_rolling_sum"
+          setup-command: ""
+          command: "cargo test q2::tests::test_rolling_sum"
+          timeout: 10
+          max-score: 2
+
+      - name: "q2::tests::test_rolling_sum_edge_cases"
+        id: "q2-tests-test-rolling-sum-edge-cases"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_rolling_sum_edge_cases"
+          setup-command: ""
+          command: "cargo test q2::tests::test_rolling_sum_edge_cases"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_rolling_mean"
+        id: "q2-tests-test-rolling-mean"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_rolling_mean"
+          setup-command: ""
+          command: "cargo test q2::tests::test_rolling_mean"
+          timeout: 10
+          max-score: 2
+
+      - name: "q2::tests::test_cumsum"
+        id: "q2-tests-test-cumsum"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_cumsum"
+          setup-command: ""
+          command: "cargo test q2::tests::test_cumsum"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_cumprod"
+        id: "q2-tests-test-cumprod"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_cumprod"
+          setup-command: ""
+          command: "cargo test q2::tests::test_cumprod"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_cumulative_custom"
+        id: "q2-tests-test-cumulative-custom"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_cumulative_custom"
+          setup-command: ""
+          command: "cargo test q2::tests::test_cumulative_custom"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_head"
+        id: "q2-tests-test-head"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_head"
+          setup-command: ""
+          command: "cargo test q2::tests::test_head"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_tail"
+        id: "q2-tests-test-tail"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_tail"
+          setup-command: ""
+          command: "cargo test q2::tests::test_tail"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_count_where"
+        id: "q2-tests-test-count-where"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_count_where"
+          setup-command: ""
+          command: "cargo test q2::tests::test_count_where"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_all"
+        id: "q2-tests-test-all"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_all"
+          setup-command: ""
+          command: "cargo test q2::tests::test_all"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_any"
+        id: "q2-tests-test-any"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_any"
+          setup-command: ""
+          command: "cargo test q2::tests::test_any"
+          timeout: 10
+          max-score: 1
+
+      - name: "q2::tests::test_method_chaining"
+        id: "q2-tests-test-method-chaining"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q2::tests::test_method_chaining"
+          setup-command: ""
+          command: "cargo test q2::tests::test_method_chaining"
+          timeout: 10
+          max-score: 2
+
+      - name: "q3::tests::test_covariance"
+        id: "q3-tests-test-covariance"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_covariance"
+          setup-command: ""
+          command: "cargo test q3::tests::test_covariance"
+          timeout: 10
+          max-score: 2
+
+      - name: "q3::tests::test_covariance_errors"
+        id: "q3-tests-test-covariance-errors"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_covariance_errors"
+          setup-command: ""
+          command: "cargo test q3::tests::test_covariance_errors"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_pearson_correlation"
+        id: "q3-tests-test-pearson-correlation"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_pearson_correlation"
+          setup-command: ""
+          command: "cargo test q3::tests::test_pearson_correlation"
+          timeout: 10
+          max-score: 2
+
+      - name: "q3::tests::test_pearson_correlation_errors"
+        id: "q3-tests-test-pearson-correlation-errors"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_pearson_correlation_errors"
+          setup-command: ""
+          command: "cargo test q3::tests::test_pearson_correlation_errors"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_rank_transform"
+        id: "q3-tests-test-rank-transform"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_rank_transform"
+          setup-command: ""
+          command: "cargo test q3::tests::test_rank_transform"
+          timeout: 10
+          max-score: 2
+
+      - name: "q3::tests::test_spearman_correlation"
+        id: "q3-tests-test-spearman-correlation"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_spearman_correlation"
+          setup-command: ""
+          command: "cargo test q3::tests::test_spearman_correlation"
+          timeout: 10
+          max-score: 2
+
+      - name: "q3::tests::test_add"
+        id: "q3-tests-test-add"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_add"
+          setup-command: ""
+          command: "cargo test q3::tests::test_add"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_add_error"
+        id: "q3-tests-test-add-error"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_add_error"
+          setup-command: ""
+          command: "cargo test q3::tests::test_add_error"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_subtract"
+        id: "q3-tests-test-subtract"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_subtract"
+          setup-command: ""
+          command: "cargo test q3::tests::test_subtract"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_multiply"
+        id: "q3-tests-test-multiply"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_multiply"
+          setup-command: ""
+          command: "cargo test q3::tests::test_multiply"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_dot_product"
+        id: "q3-tests-test-dot-product"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_dot_product"
+          setup-command: ""
+          command: "cargo test q3::tests::test_dot_product"
+          timeout: 10
+          max-score: 2
+
+      - name: "q3::tests::test_euclidean_distance"
+        id: "q3-tests-test-euclidean-distance"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_euclidean_distance"
+          setup-command: ""
+          command: "cargo test q3::tests::test_euclidean_distance"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_manhattan_distance"
+        id: "q3-tests-test-manhattan-distance"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_manhattan_distance"
+          setup-command: ""
+          command: "cargo test q3::tests::test_manhattan_distance"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_multiple_series_different_types"
+        id: "q3-tests-test-multiple-series-different-types"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_multiple_series_different_types"
+          setup-command: ""
+          command: "cargo test q3::tests::test_multiple_series_different_types"
+          timeout: 10
+          max-score: 1
+
+      - name: "q3::tests::test_error_display"
+        id: "q3-tests-test-error-display"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q3::tests::test_error_display"
+          setup-command: ""
+          command: "cargo test q3::tests::test_error_display"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_uniform_creation"
+        id: "q4-tests-test-uniform-creation"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_uniform_creation"
+          setup-command: ""
+          command: "cargo test q4::tests::test_uniform_creation"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_uniform_invalid"
+        id: "q4-tests-test-uniform-invalid"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_uniform_invalid"
+          setup-command: ""
+          command: "cargo test q4::tests::test_uniform_invalid"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_uniform_sample"
+        id: "q4-tests-test-uniform-sample"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_uniform_sample"
+          setup-command: ""
+          command: "cargo test q4::tests::test_uniform_sample"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_uniform_sample_n"
+        id: "q4-tests-test-uniform-sample-n"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_uniform_sample_n"
+          setup-command: ""
+          command: "cargo test q4::tests::test_uniform_sample_n"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_normal_creation"
+        id: "q4-tests-test-normal-creation"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_normal_creation"
+          setup-command: ""
+          command: "cargo test q4::tests::test_normal_creation"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_normal_invalid"
+        id: "q4-tests-test-normal-invalid"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_normal_invalid"
+          setup-command: ""
+          command: "cargo test q4::tests::test_normal_invalid"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_normal_sample"
+        id: "q4-tests-test-normal-sample"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_normal_sample"
+          setup-command: ""
+          command: "cargo test q4::tests::test_normal_sample"
+          timeout: 10
+          max-score: 2
+
+      - name: "q4::tests::test_standard_normal"
+        id: "q4-tests-test-standard-normal"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_standard_normal"
+          setup-command: ""
+          command: "cargo test q4::tests::test_standard_normal"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_bernoulli_creation"
+        id: "q4-tests-test-bernoulli-creation"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_bernoulli_creation"
+          setup-command: ""
+          command: "cargo test q4::tests::test_bernoulli_creation"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_bernoulli_invalid"
+        id: "q4-tests-test-bernoulli-invalid"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_bernoulli_invalid"
+          setup-command: ""
+          command: "cargo test q4::tests::test_bernoulli_invalid"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_bernoulli_sample"
+        id: "q4-tests-test-bernoulli-sample"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_bernoulli_sample"
+          setup-command: ""
+          command: "cargo test q4::tests::test_bernoulli_sample"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_sample_with_replacement"
+        id: "q4-tests-test-sample-with-replacement"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_sample_with_replacement"
+          setup-command: ""
+          command: "cargo test q4::tests::test_sample_with_replacement"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_sample_without_replacement"
+        id: "q4-tests-test-sample-without-replacement"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_sample_without_replacement"
+          setup-command: ""
+          command: "cargo test q4::tests::test_sample_without_replacement"
+          timeout: 10
+          max-score: 2
+
+      - name: "q4::tests::test_sample_without_replacement_too_many"
+        id: "q4-tests-test-sample-without-replacement-too-many"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_sample_without_replacement_too_many"
+          setup-command: ""
+          command: "cargo test q4::tests::test_sample_without_replacement_too_many"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_bootstrap"
+        id: "q4-tests-test-bootstrap"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_bootstrap"
+          setup-command: ""
+          command: "cargo test q4::tests::test_bootstrap"
+          timeout: 10
+          max-score: 2
+
+      - name: "q4::tests::test_bootstrap_ci_mean"
+        id: "q4-tests-test-bootstrap-ci-mean"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_bootstrap_ci_mean"
+          setup-command: ""
+          command: "cargo test q4::tests::test_bootstrap_ci_mean"
+          timeout: 10
+          max-score: 2
+
+      - name: "q4::tests::test_bootstrap_ci_edge_cases"
+        id: "q4-tests-test-bootstrap-ci-edge-cases"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_bootstrap_ci_edge_cases"
+          setup-command: ""
+          command: "cargo test q4::tests::test_bootstrap_ci_edge_cases"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_shuffle"
+        id: "q4-tests-test-shuffle"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_shuffle"
+          setup-command: ""
+          command: "cargo test q4::tests::test_shuffle"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_shuffle_is_random"
+        id: "q4-tests-test-shuffle-is-random"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_shuffle_is_random"
+          setup-command: ""
+          command: "cargo test q4::tests::test_shuffle_is_random"
+          timeout: 10
+          max-score: 1
+
+      - name: "q4::tests::test_sample_n_consistency"
+        id: "q4-tests-test-sample-n-consistency"
+        uses: "classroom-resources/autograding-command-grader@v1"
+        with:
+          test-name: "q4::tests::test_sample_n_consistency"
+          setup-command: ""
+          command: "cargo test q4::tests::test_sample_n_consistency"
+          timeout: 10
+          max-score: 1
+
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          Q1-TESTS-TEST-DATA-ACCESS_RESULTS: "${{steps.q1-tests-test-data-access.outputs.result}}"
+          Q1-TESTS-TEST-DIFFERENT-NUMERIC-TYPES_RESULTS: "${{steps.q1-tests-test-different-numeric-types.outputs.result}}"
+          Q1-TESTS-TEST-EMPTY-SERIES_RESULTS: "${{steps.q1-tests-test-empty-series.outputs.result}}"
+          Q1-TESTS-TEST-GET_RESULTS: "${{steps.q1-tests-test-get.outputs.result}}"
+          Q1-TESTS-TEST-MEAN_RESULTS: "${{steps.q1-tests-test-mean.outputs.result}}"
+          Q1-TESTS-TEST-MEDIAN_RESULTS: "${{steps.q1-tests-test-median.outputs.result}}"
+          Q1-TESTS-TEST-MIN-MAX_RESULTS: "${{steps.q1-tests-test-min-max.outputs.result}}"
+          Q1-TESTS-TEST-SERIES-CLONE_RESULTS: "${{steps.q1-tests-test-series-clone.outputs.result}}"
+          Q1-TESTS-TEST-SERIES-CREATION_RESULTS: "${{steps.q1-tests-test-series-creation.outputs.result}}"
+          Q1-TESTS-TEST-STD-DEV_RESULTS: "${{steps.q1-tests-test-std-dev.outputs.result}}"
+          Q1-TESTS-TEST-SUM_RESULTS: "${{steps.q1-tests-test-sum.outputs.result}}"
+          Q1-TESTS-TEST-VARIANCE_RESULTS: "${{steps.q1-tests-test-variance.outputs.result}}"
+          Q2-TESTS-TEST-ALL_RESULTS: "${{steps.q2-tests-test-all.outputs.result}}"
+          Q2-TESTS-TEST-ANY_RESULTS: "${{steps.q2-tests-test-any.outputs.result}}"
+          Q2-TESTS-TEST-COUNT-WHERE_RESULTS: "${{steps.q2-tests-test-count-where.outputs.result}}"
+          Q2-TESTS-TEST-CUMPROD_RESULTS: "${{steps.q2-tests-test-cumprod.outputs.result}}"
+          Q2-TESTS-TEST-CUMSUM_RESULTS: "${{steps.q2-tests-test-cumsum.outputs.result}}"
+          Q2-TESTS-TEST-CUMULATIVE-CUSTOM_RESULTS: "${{steps.q2-tests-test-cumulative-custom.outputs.result}}"
+          Q2-TESTS-TEST-FILTER_RESULTS: "${{steps.q2-tests-test-filter.outputs.result}}"
+          Q2-TESTS-TEST-HEAD_RESULTS: "${{steps.q2-tests-test-head.outputs.result}}"
+          Q2-TESTS-TEST-MAP_RESULTS: "${{steps.q2-tests-test-map.outputs.result}}"
+          Q2-TESTS-TEST-METHOD-CHAINING_RESULTS: "${{steps.q2-tests-test-method-chaining.outputs.result}}"
+          Q2-TESTS-TEST-NORMALIZE-EDGE-CASES_RESULTS: "${{steps.q2-tests-test-normalize-edge-cases.outputs.result}}"
+          Q2-TESTS-TEST-NORMALIZE_RESULTS: "${{steps.q2-tests-test-normalize.outputs.result}}"
+          Q2-TESTS-TEST-ROLLING-MEAN_RESULTS: "${{steps.q2-tests-test-rolling-mean.outputs.result}}"
+          Q2-TESTS-TEST-ROLLING-SUM-EDGE-CASES_RESULTS: "${{steps.q2-tests-test-rolling-sum-edge-cases.outputs.result}}"
+          Q2-TESTS-TEST-ROLLING-SUM_RESULTS: "${{steps.q2-tests-test-rolling-sum.outputs.result}}"
+          Q2-TESTS-TEST-STANDARDIZE-EDGE-CASES_RESULTS: "${{steps.q2-tests-test-standardize-edge-cases.outputs.result}}"
+          Q2-TESTS-TEST-STANDARDIZE_RESULTS: "${{steps.q2-tests-test-standardize.outputs.result}}"
+          Q2-TESTS-TEST-TAIL_RESULTS: "${{steps.q2-tests-test-tail.outputs.result}}"
+          Q3-TESTS-TEST-ADD-ERROR_RESULTS: "${{steps.q3-tests-test-add-error.outputs.result}}"
+          Q3-TESTS-TEST-ADD_RESULTS: "${{steps.q3-tests-test-add.outputs.result}}"
+          Q3-TESTS-TEST-COVARIANCE-ERRORS_RESULTS: "${{steps.q3-tests-test-covariance-errors.outputs.result}}"
+          Q3-TESTS-TEST-COVARIANCE_RESULTS: "${{steps.q3-tests-test-covariance.outputs.result}}"
+          Q3-TESTS-TEST-DOT-PRODUCT_RESULTS: "${{steps.q3-tests-test-dot-product.outputs.result}}"
+          Q3-TESTS-TEST-ERROR-DISPLAY_RESULTS: "${{steps.q3-tests-test-error-display.outputs.result}}"
+          Q3-TESTS-TEST-EUCLIDEAN-DISTANCE_RESULTS: "${{steps.q3-tests-test-euclidean-distance.outputs.result}}"
+          Q3-TESTS-TEST-MANHATTAN-DISTANCE_RESULTS: "${{steps.q3-tests-test-manhattan-distance.outputs.result}}"
+          Q3-TESTS-TEST-MULTIPLE-SERIES-DIFFERENT-TYPES_RESULTS: "${{steps.q3-tests-test-multiple-series-different-types.outputs.result}}"
+          Q3-TESTS-TEST-MULTIPLY_RESULTS: "${{steps.q3-tests-test-multiply.outputs.result}}"
+          Q3-TESTS-TEST-PEARSON-CORRELATION-ERRORS_RESULTS: "${{steps.q3-tests-test-pearson-correlation-errors.outputs.result}}"
+          Q3-TESTS-TEST-PEARSON-CORRELATION_RESULTS: "${{steps.q3-tests-test-pearson-correlation.outputs.result}}"
+          Q3-TESTS-TEST-RANK-TRANSFORM_RESULTS: "${{steps.q3-tests-test-rank-transform.outputs.result}}"
+          Q3-TESTS-TEST-SPEARMAN-CORRELATION_RESULTS: "${{steps.q3-tests-test-spearman-correlation.outputs.result}}"
+          Q3-TESTS-TEST-SUBTRACT_RESULTS: "${{steps.q3-tests-test-subtract.outputs.result}}"
+          Q4-TESTS-TEST-BERNOULLI-CREATION_RESULTS: "${{steps.q4-tests-test-bernoulli-creation.outputs.result}}"
+          Q4-TESTS-TEST-BERNOULLI-INVALID_RESULTS: "${{steps.q4-tests-test-bernoulli-invalid.outputs.result}}"
+          Q4-TESTS-TEST-BERNOULLI-SAMPLE_RESULTS: "${{steps.q4-tests-test-bernoulli-sample.outputs.result}}"
+          Q4-TESTS-TEST-BOOTSTRAP-CI-EDGE-CASES_RESULTS: "${{steps.q4-tests-test-bootstrap-ci-edge-cases.outputs.result}}"
+          Q4-TESTS-TEST-BOOTSTRAP-CI-MEAN_RESULTS: "${{steps.q4-tests-test-bootstrap-ci-mean.outputs.result}}"
+          Q4-TESTS-TEST-BOOTSTRAP_RESULTS: "${{steps.q4-tests-test-bootstrap.outputs.result}}"
+          Q4-TESTS-TEST-NORMAL-CREATION_RESULTS: "${{steps.q4-tests-test-normal-creation.outputs.result}}"
+          Q4-TESTS-TEST-NORMAL-INVALID_RESULTS: "${{steps.q4-tests-test-normal-invalid.outputs.result}}"
+          Q4-TESTS-TEST-NORMAL-SAMPLE_RESULTS: "${{steps.q4-tests-test-normal-sample.outputs.result}}"
+          Q4-TESTS-TEST-SAMPLE-N-CONSISTENCY_RESULTS: "${{steps.q4-tests-test-sample-n-consistency.outputs.result}}"
+          Q4-TESTS-TEST-SAMPLE-WITH-REPLACEMENT_RESULTS: "${{steps.q4-tests-test-sample-with-replacement.outputs.result}}"
+          Q4-TESTS-TEST-SAMPLE-WITHOUT-REPLACEMENT-TOO-MANY_RESULTS: "${{steps.q4-tests-test-sample-without-replacement-too-many.outputs.result}}"
+          Q4-TESTS-TEST-SAMPLE-WITHOUT-REPLACEMENT_RESULTS: "${{steps.q4-tests-test-sample-without-replacement.outputs.result}}"
+          Q4-TESTS-TEST-SHUFFLE-IS-RANDOM_RESULTS: "${{steps.q4-tests-test-shuffle-is-random.outputs.result}}"
+          Q4-TESTS-TEST-SHUFFLE_RESULTS: "${{steps.q4-tests-test-shuffle.outputs.result}}"
+          Q4-TESTS-TEST-STANDARD-NORMAL_RESULTS: "${{steps.q4-tests-test-standard-normal.outputs.result}}"
+          Q4-TESTS-TEST-UNIFORM-CREATION_RESULTS: "${{steps.q4-tests-test-uniform-creation.outputs.result}}"
+          Q4-TESTS-TEST-UNIFORM-INVALID_RESULTS: "${{steps.q4-tests-test-uniform-invalid.outputs.result}}"
+          Q4-TESTS-TEST-UNIFORM-SAMPLE-N_RESULTS: "${{steps.q4-tests-test-uniform-sample-n.outputs.result}}"
+          Q4-TESTS-TEST-UNIFORM-SAMPLE_RESULTS: "${{steps.q4-tests-test-uniform-sample.outputs.result}}"
+          TEST-CLIPPY-PASSES_RESULTS: "${{steps.test-clippy-passes.outputs.result}}"
+          TEST-RUSTFMT-PASSES_RESULTS: "${{steps.test-rustfmt-passes.outputs.result}}"
+        with:
+          runners: test-clippy-passes,test-rustfmt-passes,q1-tests-test-series-creation,q1-tests-test-empty-series,q1-tests-test-mean,q1-tests-test-median,q1-tests-test-variance,q1-tests-test-std-dev,q1-tests-test-min-max,q1-tests-test-sum,q1-tests-test-get,q1-tests-test-different-numeric-types,q1-tests-test-series-clone,q1-tests-test-data-access,q2-tests-test-map,q2-tests-test-filter,q2-tests-test-normalize,q2-tests-test-normalize-edge-cases,q2-tests-test-standardize,q2-tests-test-standardize-edge-cases,q2-tests-test-rolling-sum,q2-tests-test-rolling-sum-edge-cases,q2-tests-test-rolling-mean,q2-tests-test-cumsum,q2-tests-test-cumprod,q2-tests-test-cumulative-custom,q2-tests-test-head,q2-tests-test-tail,q2-tests-test-count-where,q2-tests-test-all,q2-tests-test-any,q2-tests-test-method-chaining,q3-tests-test-covariance,q3-tests-test-covariance-errors,q3-tests-test-pearson-correlation,q3-tests-test-pearson-correlation-errors,q3-tests-test-rank-transform,q3-tests-test-spearman-correlation,q3-tests-test-add,q3-tests-test-add-error,q3-tests-test-subtract,q3-tests-test-multiply,q3-tests-test-dot-product,q3-tests-test-euclidean-distance,q3-tests-test-manhattan-distance,q3-tests-test-multiple-series-different-types,q3-tests-test-error-display,q4-tests-test-uniform-creation,q4-tests-test-uniform-invalid,q4-tests-test-uniform-sample,q4-tests-test-uniform-sample-n,q4-tests-test-normal-creation,q4-tests-test-normal-invalid,q4-tests-test-normal-sample,q4-tests-test-standard-normal,q4-tests-test-bernoulli-creation,q4-tests-test-bernoulli-invalid,q4-tests-test-bernoulli-sample,q4-tests-test-sample-with-replacement,q4-tests-test-sample-without-replacement,q4-tests-test-sample-without-replacement-too-many,q4-tests-test-bootstrap,q4-tests-test-bootstrap-ci-mean,q4-tests-test-bootstrap-ci-edge-cases,q4-tests-test-shuffle,q4-tests-test-shuffle-is-random,q4-tests-test-sample-n-consistency

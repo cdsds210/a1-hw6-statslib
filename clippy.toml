@@ -1,0 +1,5 @@
+# Clippy configuration for HW6
+# These lints help ensure code quality and Rust best practices
+
+# Deny these clippy warnings
+# These are important for catching common mistakes
